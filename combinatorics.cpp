@@ -86,12 +86,24 @@ int main() {
     for (int i = 0; i < ARRAY_SIZE; ++i)
         array[i] = arrayCopyFrom[i];
 
+    cout << "Дано елементи множини:\n\t{ ";
+    for (int i = 0; i < KEYSET_SIZE; ++i) 
+        cout << keyset[i] << ", ";
+
+    cout << "}\nОригінальний лексикографічний порядок:\n\t";
+    for (int i = 0; i < ARRAY_SIZE; ++i) {
+        for (int j = 0; j < 6; ++j)
+            cout << array[i].value[j];
+        cout << " ";
+    }
+    cout << "\n";
+    
     MergeSortByKeyset(array, ARRAY_SIZE, keyset, KEYSET_SIZE);
 
+    cout << "Результат сортування:\n\t";
     for (int i = 0; i < ARRAY_SIZE; ++i) {
-        for (int j = 0; j < 6; ++j) {
+        for (int j = 0; j < 6; ++j)
             cout << array[i].value[j];
-        }
         cout << " ";
     }
     cout << "\n\n";
@@ -102,11 +114,12 @@ int main() {
 
     const int N = 8;
 
+    cout << "Розкладання (x+y)^8:\n\t";
     cout << "x^" << N << " + ";
     for (int i = 1; i < N; ++i) {
         cout << calcBinom(i, N) << "*x^" << N-i << "*y^" << i << " + ";
     }
-    cout << "y^" << N << '\n';
+    cout << "y^" << N << "\n\n";
 
     return 0;
 }
